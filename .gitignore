@@ -1,0 +1,80 @@
+# Arquivos Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Flask
+instance/
+.webassets-cache
+
+# Dados locais (não commitar dados sensíveis)
+biblioteca_dados.json
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Arquivos temporários
+*.tmp
+*.bak
+*.log
+
+# Vídeos e arquivos grandes
+*.mp4
+*.MP4
+*.avi
+*.mov
+
+# Arquivos de backup
+*- Copia.py
+*Copia.py
+Nova pasta/
+Backup/
+backup/
+
+# Arquivos Excel (opcional - descomente se quiser versioná-los)
+# *.xlsx
+# *.csv
+
+# Arquivos vazios
+Novo*.txt
+*.xlsx
+
+# Arquivos de modelagem (opcional)
+*.mwb
+*.mwb.bak
+
+# Credenciais (IMPORTANTE!)
+*.env
+credentials.json
+serviceAccountKey.json
+firebase-config.json
+config.py

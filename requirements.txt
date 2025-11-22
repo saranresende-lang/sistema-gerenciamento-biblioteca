@@ -1,0 +1,17 @@
+# Framework Web
+Flask==3.0.0
+flask-cors==4.0.0
+
+# Manipulação de Dados
+pandas==2.1.4
+openpyxl==3.1.2
+
+# HTTP Requests
+requests==2.31.0
+
+# Firebase - Armazenamento em Nuvem
+firebase-admin==6.3.0
+pyrebase4==4.7.1
+
+# Utilidades
+python-dotenv==1.0.0

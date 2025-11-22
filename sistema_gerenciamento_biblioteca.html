@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📚 Sistema de Biblioteca - Sara Resende</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .status-bar {
+            background: #34495e;
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-number {
+            background: #e74c3c;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-weight: bold;
+            min-width: 30px;
+            text-align: center;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #dee2e6;
+        }
+
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            border: none;
+            background: none;
+            font-size: 16px;
+            font-weight: 500;
+            color: #6c757d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+            color: #495057;
+        }
+
+        .tab.active {
+            color: #3498db;
+            border-bottom-color: #3498db;
+            background: white;
+        }
+
+        .tab-content {
+            display: none;
+            padding: 30px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .form-section h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.3em;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .form-group {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: #495057;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #dee2e6;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #2980b9;
+        }
+
+        .btn-success {
+            background: #27ae60;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-warning {
+            background: #f39c12;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #e67e22;
+        }
+
+        .btn-danger {
+            background: #e74c3c;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-sm {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+        .table-container {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        thead {
+            background: #34495e;
+            color: white;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            font-weight: 600;
+        }
+
+        tbody tr:hover {
+            background: #f8f9fa;
+        }
+
+        .search-section {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .status-badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-disponivel {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-emprestado {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .status-atrasado {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 20px;
+            color: #6c757d;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #6c757d;
+        }
+
+        .empty-state h3 {
+            margin-bottom: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                flex-direction: column;
+            }
+            
+            .status-bar {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .tabs {
+                flex-wrap: wrap;
+            }
+            
+            .tab {
+                flex: 1;
+                min-width: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>📚 Sistema de Biblioteca</h1>
+            <p>Desenvolvido por Sara Resende - Projeto Integrado de Dados</p>
+        </div>
+
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">
+                <span>📖 Total de Livros:</span>
+                <span class="status-number" id="total-livros">0</span>
+            </div>
+            <div class="status-item">
+                <span>👥 Usuários:</span>
+                <span class="status-number" id="total-usuarios">0</span>
+            </div>
+            <div class="status-item">
+                <span>📋 Empréstimos Ativos:</span>
+                <span class="status-number" id="emprestimos-ativos">0</span>
+            </div>
+            <div class="status-item">
+                <span>⚠️ Em Atraso:</span>
+                <span class="status-number" id="emprestimos-atrasados">0</span>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="abrirTab('livros')">📚 Livros</button>
+            <button class="tab" onclick="abrirTab('usuarios')">👥 Usuários</button>
+            <button class="tab" onclick="abrirTab('emprestimos')">📋 Empréstimos</button>
+            <button class="tab" onclick="abrirTab('relatorios')">📊 Relatórios</button>
+        </div>
+
+        <!-- Tab Content: Livros -->
+        <div id="livros" class="tab-content active">
+            <!-- Formulário Adicionar Livro -->
+            <div class="form-section">
+                <h3>➕ Adicionar Novo Livro</h3>
+                <form id="form-livro">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="livro-titulo">Título *</label>
+                            <input type="text" id="livro-titulo" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="livro-autor">Autor *</label>
+                            <input type="text" id="livro-autor" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="livro-ano">Ano de Publicação *</label>
+                            <input type="number" id="livro-ano" min="1000" max="2024" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="livro-copias">Número de Cópias *</label>
+                            <input type="number" id="livro-copias" min="1" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">📚 Adicionar Livro</button>
+                </form>
+            </div>
+
+            <!-- Busca de Livros -->
+            <div class="search-section">
+                <h3>🔍 Buscar Livros</h3>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="busca-termo">Termo de Busca</label>
+                        <input type="text" id="busca-termo" placeholder="Digite para buscar...">
+                    </div>
+                    <div class="form-group">
+                        <label for="busca-tipo">Buscar por</label>
+                        <select id="busca-tipo">
+                            <option value="titulo">Título</option>
+                            <option value="autor">Autor</option>
+                            <option value="ano">Ano</option>
+                        </select>
+                    </div>
+                </div>
+                <button onclick="buscarLivros()" class="btn btn-primary">🔍 Buscar</button>
+                <button onclick="carregarLivros()" class="btn btn-warning">📋 Mostrar Todos</button>
+            </div>
+
+            <!-- Lista de Livros -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Título</th>
+                            <th>Autor</th>
+                            <th>Ano</th>
+                            <th>Cópias Totais</th>
+                            <th>Disponíveis</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-livros">
+                        <tr>
+                            <td colspan="7" class="loading">Carregando livros...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab Content: Usuários -->
+        <div id="usuarios" class="tab-content">
+            <!-- Formulário Adicionar Usuário -->
+            <div class="form-section">
+                <h3>➕ Cadastrar Novo Usuário</h3>
+                <form id="form-usuario">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="usuario-nome">Nome Completo *</label>
+                            <input type="text" id="usuario-nome" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="usuario-identificacao">Número de Identificação *</label>
+                            <input type="text" id="usuario-identificacao" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="usuario-contato">Contato (Email/Telefone) *</label>
+                            <input type="text" id="usuario-contato" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-success">👤 Cadastrar Usuário</button>
+                </form>
+            </div>
+
+            <!-- Lista de Usuários -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Nome</th>
+                            <th>Identificação</th>
+                            <th>Contato</th>
+                            <th>Livros Emprestados</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-usuarios">
+                        <tr>
+                            <td colspan="5" class="loading">Carregando usuários...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab Content: Empréstimos -->
+        <div id="emprestimos" class="tab-content">
+            <!-- Formulário Realizar Empréstimo -->
+            <div class="form-section">
+                <h3>➕ Realizar Novo Empréstimo</h3>
+                <form id="form-emprestimo">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="emprestimo-livro">Selecionar Livro *</label>
+                            <select id="emprestimo-livro" required>
+                                <option value="">Carregando livros...</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="emprestimo-usuario">Selecionar Usuário *</label>
+                            <select id="emprestimo-usuario" required>
+                                <option value="">Carregando usuários...</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">📋 Realizar Empréstimo</button>
+                </form>
+            </div>
+
+            <!-- Lista de Empréstimos Ativos -->
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Livro</th>
+                            <th>Usuário</th>
+                            <th>Data Empréstimo</th>
+                            <th>Devolução Prevista</th>
+                            <th>Status</th>
+                            <th>Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tabela-emprestimos">
+                        <tr>
+                            <td colspan="7" class="loading">Carregando empréstimos...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Tab Content: Relatórios -->
+        <div id="relatorios" class="tab-content">
+            <div class="form-row">
+                <button onclick="carregarRelatorio('disponiveis')" class="btn btn-success">📗 Livros Disponíveis</button>
+                <button onclick="carregarRelatorio('emprestados')" class="btn btn-warning">📙 Livros Emprestados</button>
+                <button onclick="carregarRelatorio('atrasados')" class="btn btn-danger">📕 Empréstimos em Atraso</button>
+                <button onclick="carregarRelatorio('usuarios')" class="btn btn-primary">👥 Relatório de Usuários</button>
+            </div>
+
+            <div id="relatorio-resultado" class="table-container" style="margin-top: 20px;">
+                <div class="empty-state">
+                    <h3>📊 Relatórios</h3>
+                    <p>Selecione um relatório acima para visualizar os dados</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alerts -->
+    <div id="alert-container" style="position: fixed; top: 20px; right: 20px; z-index: 1000;"></div>
+
+    <script>
+        const API_URL = "http://127.0.0.1:5000";
+
+        // ===== FUNÇÕES UTILITÁRIAS =====
+        function mostrarAlert(mensagem, tipo = 'success') {
+            const alertContainer = document.getElementById('alert-container');
+            const alertDiv = document.createElement('div');
+            alertDiv.className = `alert alert-${tipo}`;
+            alertDiv.innerHTML = mensagem;
+            
+            alertContainer.appendChild(alertDiv);
+            
+            setTimeout(() => {
+                alertDiv.remove();
+            }, 3000);
+        }
+
+        function formatarData(dataString) {
+            const data = new Date(dataString);
+            return data.toLocaleDateString('pt-BR') + ' ' + data.toLocaleTimeString('pt-BR', {hour: '2-digit', minute:'2-digit'});
+        }
+
+        function formatarDataSimples(dataString) {
+            const data = new Date(dataString);
+            return data.toLocaleDateString('pt-BR');
+        }
+
+        async function requisicao(url, opcoes = {}) {
+            try {
+                const response = await fetch(`${API_URL}${url}`, opcoes);
+                if (!response.ok) {
+                    throw new Error(`Erro HTTP: ${response.status}`);
+                }
+                return await response.json();
+            } catch (error) {
+                console.error('Erro na requisição:', error);
+                mostrarAlert(`Erro: ${error.message}`, 'error');
+                throw error;
+            }
+        }
+
+        // ===== GERENCIAMENTO DE TABS =====
+        function abrirTab(tabName) {
+            // Esconder todas as tabs
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Mostrar tab selecionada
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+            
+            // Carregar dados da tab
+            switch(tabName) {
+                case 'livros':
+                    carregarLivros();
+                    break;
+                case 'usuarios':
+                    carregarUsuarios();
+                    break;
+                case 'emprestimos':
+                    carregarEmprestimos();
+                    carregarOpcoesEmprestimo();
+                    break;
+                case 'relatorios':
+                    // Relatórios são carregados on-demand
+                    break;
+            }
+        }
+
+        // ===== DASHBOARD - ESTATÍSTICAS =====
+        async function carregarEstatisticas() {
+            try {
+                const stats = await requisicao('/relatorios/estatisticas');
+                document.getElementById('total-livros').textContent = stats.total_livros;
+                document.getElementById('total-usuarios').textContent = stats.total_usuarios;
+                document.getElementById('emprestimos-ativos').textContent = stats.emprestimos_ativos;
+                document.getElementById('emprestimos-atrasados').textContent = stats.emprestimos_atrasados;
+            } catch (error) {
+                console.error('Erro ao carregar estatísticas:', error);
+            }
+        }
+
+        // ===== GESTÃO DE LIVROS =====
+        async function carregarLivros() {
+            try {
+                const livros = await requisicao('/livros');
+                const tabela = document.getElementById('tabela-livros');
+                
+                if (livros.length === 0) {
+                    tabela.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhum livro cadastrado</td></tr>';
+                    return;
+                }
+                
+                tabela.innerHTML = livros.map(livro => `
+                    <tr>
+                        <td>${livro.id}</td>
+                        <td><strong>${livro.titulo}</strong></td>
+                        <td>${livro.autor}</td>
+                        <td>${livro.ano}</td>
+                        <td>${livro.copias_total}</td>
+                        <td>${livro.copias_disponiveis}</td>
+                        <td>
+                            <span class="status-badge ${livro.copias_disponiveis > 0 ? 'status-disponivel' : 'status-emprestado'}">
+                                ${livro.copias_disponiveis > 0 ? 'Disponível' : 'Indisponível'}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                document.getElementById('tabela-livros').innerHTML = 
+                    '<tr><td colspan="7" class="alert-error">Erro ao carregar livros</td></tr>';
+            }
+        }
+
+        async function buscarLivros() {
+            const termo = document.getElementById('busca-termo').value;
+            const tipo = document.getElementById('busca-tipo').value;
+            
+            try {
+                const livros = await requisicao(`/livros/buscar?termo=${encodeURIComponent(termo)}&tipo=${tipo}`);
+                const tabela = document.getElementById('tabela-livros');
+                
+                if (livros.length === 0) {
+                    tabela.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhum livro encontrado</td></tr>';
+                    return;
+                }
+                
+                tabela.innerHTML = livros.map(livro => `
+                    <tr>
+                        <td>${livro.id}</td>
+                        <td><strong>${livro.titulo}</strong></td>
+                        <td>${livro.autor}</td>
+                        <td>${livro.ano}</td>
+                        <td>${livro.copias_total}</td>
+                        <td>${livro.copias_disponiveis}</td>
+                        <td>
+                            <span class="status-badge ${livro.copias_disponiveis > 0 ? 'status-disponivel' : 'status-emprestado'}">
+                                ${livro.copias_disponiveis > 0 ? 'Disponível' : 'Indisponível'}
+                            </span>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Erro na busca:', error);
+            }
+        }
+
+        // ===== GESTÃO DE USUÁRIOS =====
+        async function carregarUsuarios() {
+            try {
+                const usuarios = await requisicao('/usuarios');
+                const tabela = document.getElementById('tabela-usuarios');
+                
+                if (usuarios.length === 0) {
+                    tabela.innerHTML = '<tr><td colspan="5" class="empty-state">Nenhum usuário cadastrado</td></tr>';
+                    return;
+                }
+                
+                tabela.innerHTML = usuarios.map(usuario => `
+                    <tr>
+                        <td>${usuario.id}</td>
+                        <td><strong>${usuario.nome}</strong></td>
+                        <td>${usuario.numero_identificacao}</td>
+                        <td>${usuario.contato}</td>
+                        <td>${usuario.livros_emprestados.length} livro(s)</td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                document.getElementById('tabela-usuarios').innerHTML = 
+                    '<tr><td colspan="5" class="alert-error">Erro ao carregar usuários</td></tr>';
+            }
+        }
+
+        // ===== GESTÃO DE EMPRÉSTIMOS =====
+        async function carregarEmprestimos() {
+            try {
+                const emprestimos = await requisicao('/relatorios/emprestados');
+                const tabela = document.getElementById('tabela-emprestimos');
+                
+                if (emprestimos.length === 0) {
+                    tabela.innerHTML = '<tr><td colspan="7" class="empty-state">Nenhum empréstimo ativo</td></tr>';
+                    return;
+                }
+                
+                tabela.innerHTML = emprestimos.map(emp => `
+                    <tr>
+                        <td>${emp.emprestimo.id}</td>
+                        <td><strong>${emp.livro}</strong></td>
+                        <td>${emp.usuario}</td>
+                        <td>${formatarDataSimples(emp.emprestimo.data_emprestimo)}</td>
+                        <td>${formatarDataSimples(emp.emprestimo.data_prevista_devolucao)}</td>
+                        <td>
+                            <span class="status-badge ${emp.atrasado ? 'status-atrasado' : 'status-emprestado'}">
+                                ${emp.atrasado ? 'Em Atraso' : 'No Prazo'}
+                            </span>
+                        </td>
+                        <td>
+                            <button class="btn btn-success btn-sm" onclick="devolverLivro(${emp.emprestimo.id})">
+                                ✅ Devolver
+                            </button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                document.getElementById('tabela-emprestimos').innerHTML = 
+                    '<tr><td colspan="7" class="alert-error">Erro ao carregar empréstimos</td></tr>';
+            }
+        }
+
+        async function carregarOpcoesEmprestimo() {
+            try {
+                // Carregar livros disponíveis
+                const livros = await requisicao('/relatorios/disponiveis');
+                const selectLivros = document.getElementById('emprestimo-livro');
+                selectLivros.innerHTML = '<option value="">Selecione um livro...</option>' +
+                    livros.map(livro => `<option value="${livro.id}">${livro.titulo} - ${livro.autor} (${livro.copias_disponiveis} disponível)</option>`).join('');
+                
+                // Carregar usuários
+                const usuarios = await requisicao('/usuarios');
+                const selectUsuarios = document.getElementById('emprestimo-usuario');
+                selectUsuarios.innerHTML = '<option value="">Selecione um usuário...</option>' +
+                    usuarios.map(usuario => `<option value="${usuario.id}">${usuario.nome} - ${usuario.numero_identificacao}</option>`).join('');
+            } catch (error) {
+                console.error('Erro ao carregar opções de empréstimo:', error);
+            }
+        }
+
+        async function devolverLivro(emprestimoId) {
+            if (!confirm('Confirma a devolução deste livro?')) return;
+            
+            try {
+                await requisicao(`/emprestimos/${emprestimoId}/devolver`, {
+                    method: 'POST'
+                });
+                mostrarAlert('✅ Livro devolvido com sucesso!', 'success');
+                carregarEmprestimos();
+                carregarEstatisticas();
+                carregarOpcoesEmprestimo(); // Atualizar livros disponíveis
+            } catch (error) {
+                mostrarAlert('❌ Erro ao devolver livro', 'error');
+            }
+        }
+
+        // ===== RELATÓRIOS =====
+        async function carregarRelatorio(tipo) {
+            const container = document.getElementById('relatorio-resultado');
+            container.innerHTML = '<div class="loading">Carregando relatório...</div>';
+            
+            try {
+                let dados;
+                let titulo;
+                let colunas;
+                
+                switch (tipo) {
+                    case 'disponiveis':
+                        dados = await requisicao('/relatorios/disponiveis');
+                        titulo = '📗 Livros Disponíveis para Empréstimo';
+                        colunas = ['ID', 'Título', 'Autor', 'Ano', 'Cópias Disponíveis'];
+                        break;
+                    case 'emprestados':
+                        dados = await requisicao('/relatorios/emprestados');
+                        titulo = '📙 Livros Atualmente Emprestados';
+                        colunas = ['ID', 'Livro', 'Usuário', 'Data Empréstimo', 'Devolução Prevista', 'Status'];
+                        break;
+                    case 'atrasados':
+                        dados = await requisicao('/relatorios/atrasados');
+                        titulo = '📕 Empréstimos em Atraso';
+                        colunas = ['ID', 'Livro', 'Usuário', 'Data Empréstimo', 'Dias em Atraso', 'Status'];
+                        break;
+                    case 'usuarios':
+                        dados = await requisicao('/relatorios/usuarios');
+                        titulo = '👥 Relatório de Usuários';
+                        colunas = ['ID', 'Nome', 'Identificação', 'Contato', 'Livros Emprestados'];
+                        break;
+                }
+                
+                if (dados.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <h3>${titulo}</h3>
+                            <p>Nenhum registro encontrado</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                let tabelaHTML = `
+                    <h3 style="margin-bottom: 15px;">${titulo}</h3>
+                    <table>
+                        <thead>
+                            <tr>${colunas.map(col => `<th>${col}</th>`).join('')}</tr>
+                        </thead>
+                        <tbody>
+                `;
+                
+                if (tipo === 'disponiveis') {
+                    tabelaHTML += dados.map(livro => `
+                        <tr>
+                            <td>${livro.id}</td>
+                            <td><strong>${livro.titulo}</strong></td>
+                            <td>${livro.autor}</td>
+                            <td>${livro.ano}</td>
+                            <td>${livro.copias_disponiveis}</td>
+                        </tr>
+                    `).join('');
+                } else if (tipo === 'emprestados') {
+                    tabelaHTML += dados.map(emp => `
+                        <tr>
+                            <td>${emp.emprestimo.id}</td>
+                            <td><strong>${emp.livro}</strong></td>
+                            <td>${emp.usuario}</td>
+                            <td>${formatarDataSimples(emp.emprestimo.data_emprestimo)}</td>
+                            <td>${formatarDataSimples(emp.emprestimo.data_prevista_devolucao)}</td>
+                            <td>
+                                <span class="status-badge ${emp.atrasado ? 'status-atrasado' : 'status-emprestado'}">
+                                    ${emp.atrasado ? 'Em Atraso' : 'No Prazo'}
+                                </span>
+                            </td>
+                        </tr>
+                    `).join('');
+                } else if (tipo === 'atrasados') {
+                    tabelaHTML += dados.map(emp => {
+                        const dataEmprestimo = new Date(emp.emprestimo.data_emprestimo);
+                        const dataPrevista = new Date(emp.emprestimo.data_prevista_devolucao);
+                        const hoje = new Date();
+                        const diasAtraso = Math.floor((hoje - dataPrevista) / (1000 * 60 * 60 * 24));
+                        
+                        return `
+                            <tr>
+                                <td>${emp.emprestimo.id}</td>
+                                <td><strong>${emp.livro}</strong></td>
+                                <td>${emp.usuario}</td>
+                                <td>${formatarDataSimples(emp.emprestimo.data_emprestimo)}</td>
+                                <td>${diasAtraso} dias</td>
+                                <td>
+                                    <span class="status-badge status-atrasado">
+                                        Em Atraso
+                                    </span>
+                                </td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else if (tipo === 'usuarios') {
+                    tabelaHTML += dados.map(usuario => `
+                        <tr>
+                            <td>${usuario.id}</td>
+                            <td><strong>${usuario.nome}</strong></td>
+                            <td>${usuario.numero_identificacao}</td>
+                            <td>${usuario.contato}</td>
+                            <td>${usuario.livros_emprestados.length} livro(s)</td>
+                        </tr>
+                    `).join('');
+                }
+                
+                tabelaHTML += `
+                        </tbody>
+                    </table>
+                `;
+                
+                container.innerHTML = tabelaHTML;
+                
+            } catch (error) {
+                container.innerHTML = `
+                    <div class="alert alert-error">
+                        <strong>Erro ao carregar relatório:</strong> ${error.message}
+                    </div>
+                `;
+            }
+        }
+
+        // ===== EVENT LISTENERS - FORMULÁRIOS =====
+        document.getElementById('form-livro').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const dadosLivro = {
+                titulo: document.getElementById('livro-titulo').value,
+                autor: document.getElementById('livro-autor').value,
+                ano: parseInt(document.getElementById('livro-ano').value),
+                copias: parseInt(document.getElementById('livro-copias').value)
+            };
+            
+            try {
+                await requisicao('/livros', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dadosLivro)
+                });
+                
+                mostrarAlert('✅ Livro adicionado com sucesso!', 'success');
+                e.target.reset();
+                carregarLivros();
+                carregarEstatisticas();
+            } catch (error) {
+                mostrarAlert('❌ Erro ao adicionar livro', 'error');
+            }
+        });
+
+        document.getElementById('form-usuario').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const dadosUsuario = {
+                nome: document.getElementById('usuario-nome').value,
+                numero_identificacao: document.getElementById('usuario-identificacao').value,
+                contato: document.getElementById('usuario-contato').value
+            };
+            
+            try {
+                await requisicao('/usuarios', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dadosUsuario)
+                });
+                
+                mostrarAlert('✅ Usuário cadastrado com sucesso!', 'success');
+                e.target.reset();
+                carregarUsuarios();
+                carregarEstatisticas();
+                carregarOpcoesEmprestimo(); // Atualizar opções de usuários
+            } catch (error) {
+                mostrarAlert('❌ Erro ao cadastrar usuário', 'error');
+            }
+        });
+
+        document.getElementById('form-emprestimo').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const dadosEmprestimo = {
+                livro_id: parseInt(document.getElementById('emprestimo-livro').value),
+                usuario_id: parseInt(document.getElementById('emprestimo-usuario').value)
+            };
+            
+            try {
+                await requisicao('/emprestimos', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(dadosEmprestimo)
+                });
+                
+                mostrarAlert('✅ Empréstimo realizado com sucesso!', 'success');
+                e.target.reset();
+                carregarEmprestimos();
+                carregarEstatisticas();
+                carregarOpcoesEmprestimo(); // Atualizar livros disponíveis
+            } catch (error) {
+                mostrarAlert('❌ Erro ao realizar empréstimo', 'error');
+            }
+        });
+
+        // ===== BUSCA EM TEMPO REAL =====
+        document.getElementById('busca-termo').addEventListener('input', function() {
+            const termo = this.value;
+            if (termo.length >= 2) {
+                buscarLivros();
+            } else if (termo.length === 0) {
+                carregarLivros();
+            }
+        });
+
+        // ===== INICIALIZAÇÃO =====
+        window.onload = function() {
+            console.log('🚀 Sistema de Biblioteca iniciado!');
+            carregarEstatisticas();
+            carregarLivros();
+            
+            // Verificar se API está funcionando
+            requisicao('/test')
+                .then(response => {
+                    console.log('✅ API funcionando:', response);
+                    mostrarAlert('🚀 Sistema conectado com sucesso!', 'success');
+                })
+                .catch(error => {
+                    console.error('❌ Erro de conexão:', error);
+                    mostrarAlert('⚠️ Verifique se o servidor Flask está rodando na porta 5000', 'error');
+                });
+        };
+    </script>
+</body>
+</html>
